@@ -17,6 +17,15 @@ document.getElementById('year').textContent = new Date().getFullYear();
   });
 })();
 
+// Language toggle (EN <-> KO, remembers choice)
+document.getElementById('langToggle').addEventListener('click', () => {
+  const root = document.documentElement;
+  const next = root.dataset.lang === 'ko' ? 'en' : 'ko';
+  root.dataset.lang = next;
+  root.lang = next;
+  try { localStorage.setItem('lang', next); } catch (e) {}
+});
+
 // Highlight current section in nav
 (function () {
   const links = document.querySelectorAll('.nav a');

@@ -40,6 +40,16 @@ a:hover { text-decoration: underline; }
 .nav { display: flex; gap: 18px; font-size: 15px; }
 .nav a { color: var(--muted); }
 .nav a:hover, .nav a.active { color: var(--text); text-decoration: none; }
+/* language switch: hide the inactive language */
+html[data-lang="en"] .ko, html[data-lang="ko"] .en { display: none !important; }
+html[data-lang="ko"] body { word-break: keep-all; }
+
+.lang-toggle {
+  border: 1px solid var(--line); background: var(--surface); color: var(--text);
+  border-radius: 8px; height: 32px; padding: 0 10px; cursor: pointer;
+  font: inherit; font-size: 13px; font-weight: 500;
+}
+.lang-toggle:hover, .theme-toggle:hover { border-color: var(--accent); }
 .theme-toggle {
   border: 1px solid var(--line); background: var(--surface); color: var(--text);
   border-radius: 8px; width: 32px; height: 32px; cursor: pointer;

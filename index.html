@@ -1,10 +1,14 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Changyong Lim</title>
   <meta name="description" content="Changyong Lim (임창용) — Computer Engineering undergraduate at Hankuk University of Foreign Studies, working on Medical AI">
+  <script>
+    // Apply saved language before paint to avoid flicker
+    try { var l = localStorage.getItem('lang'); if (l) { document.documentElement.dataset.lang = l; document.documentElement.lang = l; } } catch (e) {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -14,15 +18,18 @@
 
 <header class="topbar">
   <div class="wrap topbar-inner">
-    <a class="brand" href="#top">Changyong Lim</a>
+    <a class="brand" href="#top"><span class="en">Changyong Lim</span><span class="ko">임창용</span></a>
     <nav class="nav">
-      <a href="#about">About</a>
-      <a href="#news">News</a>
-      <a href="#research">Research</a>
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#awards">Awards</a>
+      <a href="#about"><span class="en">About</span><span class="ko">소개</span></a>
+      <a href="#news"><span class="en">News</span><span class="ko">소식</span></a>
+      <a href="#research"><span class="en">Research</span><span class="ko">연구</span></a>
+      <a href="#projects"><span class="en">Projects</span><span class="ko">프로젝트</span></a>
+      <a href="#experience"><span class="en">Experience</span><span class="ko">경력</span></a>
+      <a href="#awards"><span class="en">Awards</span><span class="ko">수상</span></a>
     </nav>
+    <button class="lang-toggle" id="langToggle" aria-label="Switch language">
+      <span class="en">한국어</span><span class="ko">English</span>
+    </button>
     <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">◐</button>
   </div>
 </header>
@@ -34,60 +41,74 @@
     <img class="avatar" src="images/profile.jpg" alt="Changyong Lim"
          onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'avatar avatar-fallback',textContent:'CL'}))">
     <div class="profile-text">
-      <h1>Changyong Lim <span class="name-ko">임창용</span></h1>
-      <p class="role">Undergraduate Researcher · Medical AI</p>
-      <p class="affil">Division of Computer Engineering, Hankuk University of Foreign Studies (HUFS)</p>
+      <h1 class="en">Changyong Lim <span class="name-ko">임창용</span></h1>
+      <h1 class="ko">임창용 <span class="name-ko">Changyong Lim</span></h1>
+      <p class="role"><span class="en">Undergraduate Researcher · Medical AI</span><span class="ko">학부연구생 · Medical AI</span></p>
+      <p class="affil">
+        <span class="en">Division of Computer Engineering, Hankuk University of Foreign Studies (HUFS)</span>
+        <span class="ko">한국외국어대학교 컴퓨터공학부</span>
+      </p>
       <div class="links">
-        <a href="mailto:imcy0104@hufs.ac.kr">✉ Email</a>
+        <a href="mailto:imcy0104@hufs.ac.kr">✉ <span class="en">Email</span><span class="ko">이메일</span></a>
         <a href="https://github.com/chny0n" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/%EC%B0%BD%EC%9A%A9%EC%9E%84-797570323" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://tofuhanmo.com/" target="_blank" rel="noopener">Hanmo</a>
+        <a href="https://tofuhanmo.com/" target="_blank" rel="noopener"><span class="en">Hanmo</span><span class="ko">한모</span></a>
       </div>
     </div>
   </section>
 
   <!-- ===== About ===== -->
   <section id="about">
-    <h2>About</h2>
-    <p>
+    <h2><span class="en">About</span><span class="ko">소개</span></h2>
+    <p class="en">
       I am an undergraduate student in the <b>Division of Computer Engineering</b> at
       <b>Hankuk University of Foreign Studies (HUFS)</b>. From Sep 2025 to Aug 2026 I was an undergraduate
       research assistant at the <b>Machine Intelligence Lab</b>, where I worked on <b>AI-driven medical image analysis</b>.
       That work began as a PoC competition entry, and I am now preparing it as a paper for <i>IEEE Access</i>.
     </p>
-    <p>
+    <p class="ko">
+      <b>한국외국어대학교 컴퓨터공학부</b>에 재학 중입니다. 2025년 9월부터 2026년 8월까지
+      <b>Machine Intelligence Lab</b>의 학부연구생으로 <b>AI 기반 의료 영상 분석</b>을 연구했습니다.
+      교내 PoC 대회 출품작에서 시작한 이 연구를 현재 <i>IEEE Access</i> 투고를 목표로 논문으로 준비하고 있습니다.
+    </p>
+    <p class="en">
       Before research, I built and ran <a href="https://tofuhanmo.com/" target="_blank" rel="noopener"><b>Hanmo</b></a>,
       a mock course-registration service for HUFS that around 40,000 students use each year.
       I want to lead Medical AI research that is grounded in what users actually need.
     </p>
-    <p class="label">Research interests</p>
+    <p class="ko">
+      연구를 시작하기 전에는 연간 약 4만 명의 학우가 이용하는 한국외대 모의수강신청 서비스
+      <a href="https://tofuhanmo.com/" target="_blank" rel="noopener"><b>한모</b></a>를 직접 만들고 운영했습니다.
+      사용자에게 진짜 필요한 가치에서 출발하는 Medical AI 연구를 주도하는 것이 목표입니다.
+    </p>
+    <p class="label"><span class="en">Research interests</span><span class="ko">관심 연구 분야</span></p>
     <ul class="tags">
-      <li>Medical Image Analysis</li>
-      <li>Deep Learning</li>
-      <li>Image Preprocessing</li>
-      <li>Data Analysis</li>
+      <li><span class="en">Medical Image Analysis</span><span class="ko">의료 영상 분석</span></li>
+      <li><span class="en">Deep Learning</span><span class="ko">딥러닝</span></li>
+      <li><span class="en">Image Preprocessing</span><span class="ko">영상 전처리</span></li>
+      <li><span class="en">Data Analysis</span><span class="ko">데이터 분석</span></li>
     </ul>
 
-    <h3>Education</h3>
+    <h3><span class="en">Education</span><span class="ko">학력</span></h3>
     <ol class="timeline">
       <li>
-        <span class="when">Mar 2022 – Feb 2028 (expected)</span>
-        <b>B.S. in Computer Engineering</b>
-        <span>Hankuk University of Foreign Studies (Global Campus)</span>
-        <span class="muted small">GPA 4.0 / 4.5</span>
+        <span class="when"><span class="en">Mar 2022 – Feb 2028 (expected)</span><span class="ko">2022.03 – 2028.02 (졸업 예정)</span></span>
+        <b><span class="en">B.S. in Computer Engineering</span><span class="ko">컴퓨터공학부 학사</span></b>
+        <span><span class="en">Hankuk University of Foreign Studies (Global Campus)</span><span class="ko">한국외국어대학교 (글로벌캠퍼스)</span></span>
+        <span class="muted small"><span class="en">GPA</span><span class="ko">학점</span> 4.0 / 4.5</span>
       </li>
       <li>
-        <span class="when">Dec 2025 – Jan 2026</span>
-        <b>Short-term Language Program</b>
-        <span>Queensland University of Technology (QUT), Australia</span>
+        <span class="when"><span class="en">Dec 2025 – Jan 2026</span><span class="ko">2025.12 – 2026.01</span></span>
+        <b><span class="en">Short-term Language Program</span><span class="ko">단기 어학연수</span></b>
+        <span><span class="en">Queensland University of Technology (QUT), Australia</span><span class="ko">호주 퀸즐랜드공과대학교 (QUT)</span></span>
       </li>
     </ol>
   </section>
 
   <!-- ===== News ===== -->
   <section id="news">
-    <h2>News</h2>
-    <ul class="news">
+    <h2><span class="en">News</span><span class="ko">소식</span></h2>
+    <ul class="news en">
       <li><span class="when">Sep 2026</span> Earned the SQL Developer (SQLD) certification.</li>
       <li><span class="when">Aug 2026</span> Finished as TA for the GOE × HUFS CS program: all 42 teachers completed it, and satisfaction was 4.99 / 5.0.</li>
       <li><span class="when">2026</span> Encouragement Award from the Administrator of the Rural Development Administration (RDA), placing 3rd overall in the university and research-institute category of the RDA agricultural data idea competition.</li>
@@ -98,23 +119,38 @@
       <li><span class="when">2025</span> Encouragement Award (3rd overall) at the 7th HUFS Code Festival.</li>
       <li><span class="when">Apr 2025</span> Completed military service in the Republic of Korea Air Force.</li>
     </ul>
+    <ul class="news ko">
+      <li><span class="when">2026.09</span> SQL 개발자(SQLD) 자격 취득</li>
+      <li><span class="when">2026.08</span> 경기도교육청 × 한국외대 부전공 연수 조교 활동 종료: 교사 42명 전원 수료, 만족도 4.99 / 5.0</li>
+      <li><span class="when">2026</span> 2026 농산물 소득조사·농식품 소비정보 데이터 활용 아이디어 경진대회 대학·연구기관 부문 종합 3위, 농촌진흥청장 장려상</li>
+      <li><span class="when">2026</span> 한국외대 G-RISE 지역 산업군 PoC 우수과제 발표 장려상 (Medical AI 연구)</li>
+      <li><span class="when">2026.02</span> 경기도교육청 × 한국외대 정보/컴퓨터 부전공 연수 조교 시작</li>
+      <li><span class="when">2025.12</span> 호주 QUT 단기 어학연수</li>
+      <li><span class="when">2025.09</span> 한국외대 Machine Intelligence Lab 학부연구생 합류</li>
+      <li><span class="when">2025</span> 제7회 HUFS Code Festival 장려상 (전체 3위)</li>
+      <li><span class="when">2025.04</span> 공군 병장 만기 전역</li>
+    </ul>
   </section>
 
   <!-- ===== Research ===== -->
   <section id="research">
-    <h2>Research</h2>
+    <h2><span class="en">Research</span><span class="ko">연구</span></h2>
 
     <article class="pub-card">
       <div class="thumb">Medical AI</div>
       <div>
-        <span class="badge">In preparation</span>
-        <h4>AI-Driven Medical Image Analysis</h4>
+        <span class="badge"><span class="en">In preparation</span><span class="ko">논문 준비 중</span></span>
+        <h4><span class="en">AI-Driven Medical Image Analysis</span><span class="ko">AI 기반 의료 영상 분석</span></h4>
         <p class="authors"><b>Changyong Lim</b>, et al.</p>
-        <p class="venue">Target: <i>IEEE Access</i> (SCIE)</p>
-        <p class="small">
+        <p class="venue"><span class="en">Target:</span><span class="ko">투고 목표:</span> <i>IEEE Access</i> (SCIE)</p>
+        <p class="small en">
           Follow-up to the PoC model below. I spent several months re-exploring key-feature extraction,
           preprocessing algorithms and model architectures to overcome the initial model's performance
           limits and logical gaps, which substantially improved performance.
+        </p>
+        <p class="small ko">
+          아래 PoC 모델의 후속 연구입니다. 초기 모델의 성능 한계와 논리적 허점을 극복하기 위해 수개월간 핵심 피처 추출,
+          전처리 알고리즘, 모델 구조를 다시 탐색했고, 그 결과 성능을 크게 끌어올렸습니다.
         </p>
       </div>
     </article>
@@ -122,13 +158,17 @@
     <article class="pub-card">
       <div class="thumb">PoC</div>
       <div>
-        <span class="badge">Encouragement Award · 2026</span>
-        <h4>Medical Imaging PoC: G-RISE Regional Industry PoC Presentation</h4>
-        <p class="venue">HUFS G-RISE Project Group &amp; AI Education Center</p>
-        <p class="small">
+        <span class="badge"><span class="en">Encouragement Award · 2026</span><span class="ko">장려상 · 2026</span></span>
+        <h4><span class="en">Medical Imaging PoC: G-RISE Regional Industry PoC Presentation</span><span class="ko">의료 영상 PoC: G-RISE 지역 산업군 PoC 우수과제 발표</span></h4>
+        <p class="venue"><span class="en">HUFS G-RISE Project Group &amp; AI Education Center</span><span class="ko">한국외대 G-RISE 사업단 · AI교육단</span></p>
+        <p class="small en">
           One-month research project on a medical imaging task, using only the limited dataset the organizers provided.
           I presented it as a poster to faculty and industry executives, and it was recognized for its validity and originality.
           This work became the basis for the paper in preparation.
+        </p>
+        <p class="small ko">
+          주최 측이 제공한 제한된 데이터셋만으로 한 달간 의료 영상 연구를 수행했습니다. 교수진과 기업 임직원 앞에서 포스터로 발표해
+          연구의 타당성과 독창성을 인정받았고, 이 연구가 현재 준비 중인 논문의 토대가 되었습니다.
         </p>
       </div>
     </article>
@@ -136,70 +176,93 @@
 
   <!-- ===== Projects ===== -->
   <section id="projects">
-    <h2>Projects</h2>
+    <h2><span class="en">Projects</span><span class="ko">프로젝트</span></h2>
     <div class="project-grid">
       <article class="project">
         <div class="thumb">Hanmo</div>
-        <h4>Hanmo: HUFS Mock Course Registration</h4>
-        <p class="muted small">Solo project · Nov 2022 – Aug 2026</p>
-        <p>
+        <h4><span class="en">Hanmo: HUFS Mock Course Registration</span><span class="ko">한모: 한국외대 모의수강신청</span></h4>
+        <p class="muted small"><span class="en">Solo project · Nov 2022 – Aug 2026</span><span class="ko">1인 개발 · 2022.11 – 2026.08</span></p>
+        <p class="en">
           A practice environment that mirrors HUFS's first-come, first-served course registration, so new students
           are not disadvantaged by an unfamiliar system. I planned, designed, built and deployed it on my own
           (GitHub Pages, custom domain, SEO) and added step-by-step practice modes based on user feedback.
         </p>
-        <p class="small"><b>Impact:</b> ~40,000 users per year; officially recommended by the general student council and department councils.</p>
+        <p class="ko">
+          선착순 수강신청 시스템에 익숙하지 않아 불이익을 겪는 신입생을 위해, 실제 수강신청 사이트와 똑같은 연습 환경을 만들었습니다.
+          기획·디자인·개발·배포(GitHub Pages, 커스텀 도메인, SEO)를 혼자 맡았고, 사용자 피드백을 반영해 단계별 집중 연습 모드를 추가했습니다.
+        </p>
+        <p class="small"><b><span class="en">Impact:</span><span class="ko">성과:</span></b>
+          <span class="en">~40,000 users per year; officially recommended by the general student council and department councils.</span>
+          <span class="ko">연간 약 4만 명 이용, 총학생회와 각 학과 학생회의 공식 추천</span>
+        </p>
         <a href="https://tofuhanmo.com/" target="_blank" rel="noopener">tofuhanmo.com →</a>
       </article>
       <article class="project">
         <div class="thumb">Agri-Data</div>
-        <h4>Restoring 10 Years of Consumer Panel Data</h4>
-        <p class="muted small">RDA Data Idea Competition · 2026</p>
-        <p>
+        <h4><span class="en">Restoring 10 Years of Consumer Panel Data</span><span class="ko">소비자패널 데이터 10년 복원</span></h4>
+        <p class="muted small"><span class="en">RDA Data Idea Competition · 2026</span><span class="ko">농촌진흥청 데이터 활용 아이디어 경진대회 · 2026</span></p>
+        <p class="en">
           The RDA consumer-panel data (~12M records) had no product codes for 2016–2020. I restored them with a pipeline
           that combines rule-based matching with string similarity (~98.7–99.5% accuracy), which produced a continuous
           10-year series. Analyzing trial and repeat purchases separately showed that, without the restoration, Shine Muscat
           penetration is overestimated by about 15× and trend calls flip. All four new products were distorted.
         </p>
-        <p class="small"><b>Result:</b> 3rd overall (university and research-institute category), RDA Administrator's Encouragement Award.</p>
+        <p class="ko">
+          농촌진흥청 소비자패널 데이터 약 1,200만 건 중 상품 코드가 없던 2016–2020년 구간을, 규칙 기반 매칭과 문자열 유사도를 결합한
+          파이프라인으로 복원(정확도 약 98.7–99.5%)해 10년 연속 데이터를 만들었습니다. 시도구매와 재구매를 나눠 분석한 결과, 복원 없이
+          분석하면 샤인머스캣 침투율이 약 15배 과대 추정되고 추세 판정이 뒤바뀌는 등 신품목 4개 모두의 결과가 왜곡됨을 보였습니다.
+        </p>
+        <p class="small"><b><span class="en">Result:</span><span class="ko">결과:</span></b>
+          <span class="en">3rd overall (university and research-institute category), RDA Administrator's Encouragement Award.</span>
+          <span class="ko">대학·연구기관 부문 종합 3위, 농촌진흥청장 장려상</span>
+        </p>
       </article>
     </div>
   </section>
 
   <!-- ===== Experience ===== -->
   <section id="experience">
-    <h2>Experience</h2>
+    <h2><span class="en">Experience</span><span class="ko">경력</span></h2>
     <ol class="timeline">
       <li>
-        <span class="when">Feb 2026 – Aug 2026</span>
-        <b>Teaching Assistant, Information &amp; Computer Minor Program</b>
-        <span>Gyeonggi Office of Education × HUFS</span>
-        <p class="desc">TA for 42 in-service middle and high school teachers across 10 core CS courses (OS, Databases, AI, and more).
+        <span class="when"><span class="en">Feb 2026 – Aug 2026</span><span class="ko">2026.02 – 2026.08</span></span>
+        <b><span class="en">Teaching Assistant, Information &amp; Computer Minor Program</span><span class="ko">정보/컴퓨터 부전공 연수 조교</span></b>
+        <span><span class="en">Gyeonggi Office of Education × HUFS</span><span class="ko">경기도교육청 × 한국외국어대학교</span></span>
+        <p class="desc en">TA for 42 in-service middle and high school teachers across 10 core CS courses (OS, Databases, AI, and more).
         I handled online and offline classes, technical Q&amp;A, the LMS, attendance and assignments, exam proctoring and student inquiries.
         Outcome: <b>42 / 42 completed</b> and <b>4.99 / 5.0</b> satisfaction (SD 0.11).</p>
+        <p class="desc ko">현직 중·고등 교사 42명을 대상으로 운영체제, 데이터베이스, 인공지능 등 CS 핵심 10개 과목의 조교를 맡았습니다.
+        온·오프라인 수업 관리, 기술 질의응답, LMS 운영, 출석·과제 관리, 시험 감독, 민원 대응 등 학사 전반을 담당했습니다.
+        성과: <b>42명 전원 수료</b>, 만족도 <b>4.99 / 5.0</b> (표준편차 0.11)</p>
       </li>
       <li>
-        <span class="when">Sep 2025 – Aug 2026</span>
-        <b>Undergraduate Research Assistant</b>
-        <span>Machine Intelligence Lab, Hankuk University of Foreign Studies</span>
-        <p class="desc">Spent four months studying deep learning theory and representative models, then moved on to medical image analysis research:
+        <span class="when"><span class="en">Sep 2025 – Aug 2026</span><span class="ko">2025.09 – 2026.08</span></span>
+        <b><span class="en">Undergraduate Research Assistant</span><span class="ko">학부연구생</span></b>
+        <span><span class="en">Machine Intelligence Lab, Hankuk University of Foreign Studies</span><span class="ko">한국외국어대학교 Machine Intelligence Lab</span></span>
+        <p class="desc en">Spent four months studying deep learning theory and representative models, then moved on to medical image analysis research:
         a PoC competition entry (Encouragement Award), follow-up experiments and a paper in preparation for IEEE Access.</p>
+        <p class="desc ko">약 4개월간 딥러닝 이론과 대표 모델을 집중 학습한 뒤 의료 영상 분석 연구를 진행했습니다.
+        교내 PoC 대회 장려상 수상, 후속 재연구, IEEE Access 투고 목표 논문 작성으로 이어졌습니다.</p>
       </li>
       <li>
-        <span class="when">Jul 2023 – Apr 2025</span>
-        <b>IT &amp; SW Operations Specialist (Sergeant)</b>
-        <span>Republic of Korea Air Force</span>
-        <p class="desc">Managed IT systems and software applications and provided technical support.</p>
+        <span class="when"><span class="en">Jul 2023 – Apr 2025</span><span class="ko">2023.07 – 2025.04</span></span>
+        <b><span class="en">IT &amp; SW Operations Specialist (Sergeant)</span><span class="ko">IT·SW 운영병 (병장 만기 전역)</span></b>
+        <span><span class="en">Republic of Korea Air Force</span><span class="ko">대한민국 공군</span></span>
+        <p class="desc en">Managed IT systems and software applications and provided technical support.</p>
+        <p class="desc ko">IT 시스템과 소프트웨어를 관리하고 기술 지원을 담당했습니다.</p>
       </li>
       <li>
-        <span class="when">Sep 2022 – Jul 2023</span>
-        <b>Member, Google Developer Student Clubs HUFS (4th cohort)</b>
-        <span>Web (HTML / CSS / JS) and Machine Learning (Python) tracks, both completed</span>
-        <p class="desc">Built a development foundation through team projects with senior members. Hanmo grew out of the web track,
+        <span class="when"><span class="en">Sep 2022 – Jul 2023</span><span class="ko">2022.09 – 2023.07</span></span>
+        <b><span class="en">Member, Google Developer Student Clubs HUFS (4th cohort)</span><span class="ko">Google Developer Student Clubs HUFS 4기</span></b>
+        <span><span class="en">Web (HTML / CSS / JS) and Machine Learning (Python) tracks, both completed</span><span class="ko">웹 개발(HTML / CSS / JS)·머신러닝(Python) 트랙 동시 수료</span></span>
+        <p class="desc en">Built a development foundation through team projects with senior members. Hanmo grew out of the web track,
         and the ML track led me to Medical AI research.</p>
+        <p class="desc ko">선배들과의 협업 프로젝트로 실전 개발 기초를 다졌습니다. 웹 트랙에서 익힌 역량으로 한모를 만들었고,
+        머신러닝 트랙의 데이터 분석 경험이 Medical AI 연구를 시작하는 계기가 되었습니다.</p>
       </li>
     </ol>
 
-    <h3>Skills</h3>
+    <h3><span class="en">Skills</span><span class="ko">기술 스택</span></h3>
     <ul class="tags">
       <li>Python</li><li>PyTorch</li><li>Keras</li><li>NumPy</li><li>Pandas</li>
       <li>SQL</li><li>HTML</li><li>CSS</li><li>JavaScript</li>
@@ -208,29 +271,41 @@
 
   <!-- ===== Awards & Certifications ===== -->
   <section id="awards">
-    <h2>Awards &amp; Certifications</h2>
+    <h2><span class="en">Awards &amp; Certifications</span><span class="ko">수상 및 자격증</span></h2>
 
-    <h3>Honors &amp; Awards</h3>
-    <ul class="news">
+    <h3><span class="en">Honors &amp; Awards</span><span class="ko">수상</span></h3>
+    <ul class="news en">
       <li><span class="when">2026</span> <span><b>Encouragement Award</b>: 2026 Agricultural Income Survey &amp; Agri-Food Consumption Data Idea Competition <span class="muted">(Administrator of the RDA; 3rd overall in the university and research-institute category)</span></span></li>
       <li><span class="when">2026</span> <span><b>Encouragement Award</b>: G-RISE Regional Industry PoC Presentation <span class="muted">(HUFS G-RISE Project Group)</span></span></li>
       <li><span class="when">2025</span> <span><b>Encouragement Award</b>: 7th HUFS Code Festival <span class="muted">(3rd overall; HUFS AI Education Center &amp; GDG on Campus HUFS)</span></span></li>
     </ul>
+    <ul class="news ko">
+      <li><span class="when">2026</span> <span><b>장려상</b>: 2026 농산물 소득조사·농식품 소비정보 데이터 활용 아이디어 경진대회 <span class="muted">(농촌진흥청장, 대학·연구기관 부문 종합 3위)</span></span></li>
+      <li><span class="when">2026</span> <span><b>장려상</b>: G-RISE 지역 산업군 PoC 우수과제 발표 <span class="muted">(한국외대 G-RISE 사업단장)</span></span></li>
+      <li><span class="when">2025</span> <span><b>장려상</b>: 제7회 HUFS Code Festival <span class="muted">(전체 3위, 한국외대 AI교육단 · GDG on Campus HUFS)</span></span></li>
+    </ul>
 
-    <h3>Certifications</h3>
-    <ul class="news">
+    <h3><span class="en">Certifications</span><span class="ko">자격증</span></h3>
+    <ul class="news en">
       <li><span class="when">Sep 2026</span> <span>SQL Developer (SQLD) <span class="muted">· Korea Data Agency</span></span></li>
       <li><span class="when">Sep 2025</span> <span>Advanced Data Analytics Semi-Professional (ADsP) <span class="muted">· Korea Data Agency</span></span></li>
       <li><span class="when">Apr 2023</span> <span>COS Pro (Python) Level 2 <span class="muted">· YBM</span></span></li>
       <li><span class="when">Mar 2022</span> <span>Computer Specialist in Spreadsheet &amp; Database, Level 1 <span class="muted">· Korea Chamber of Commerce and Industry</span></span></li>
       <li><span class="when">2016 – 2022</span> <span>ITQ (Word, Presentation, Spreadsheet), all Grade A <span class="muted">· Korea Productivity Center</span></span></li>
     </ul>
+    <ul class="news ko">
+      <li><span class="when">2026.09</span> <span>SQL 개발자 (SQLD) <span class="muted">· 한국데이터산업진흥원</span></span></li>
+      <li><span class="when">2025.09</span> <span>데이터분석 준전문가 (ADsP) <span class="muted">· 한국데이터산업진흥원</span></span></li>
+      <li><span class="when">2023.04</span> <span>COS Pro (Python) 2급 <span class="muted">· YBM</span></span></li>
+      <li><span class="when">2022.03</span> <span>컴퓨터활용능력 1급 <span class="muted">· 대한상공회의소</span></span></li>
+      <li><span class="when">2016 – 2022</span> <span>ITQ 한글엑셀·MS워드·한글파워포인트 A등급 <span class="muted">· 한국생산성본부</span></span></li>
+    </ul>
   </section>
 
 </main>
 
 <footer class="wrap footer">
-  <p>© <span id="year"></span> Changyong Lim · Last updated: Dec 2026</p>
+  <p>© <span id="year"></span> Changyong Lim · <span class="en">Last updated: Dec 2026</span><span class="ko">최종 수정: 2026년 12월</span></p>
 </footer>
 
 <script src="main.js"></script>
