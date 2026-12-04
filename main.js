@@ -57,6 +57,32 @@ document.querySelectorAll('.email-copy').forEach(a => {
   document.querySelectorAll('main section[id]').forEach(s => obs.observe(s));
 })();
 
+// Top bar: hide when scrolling down, show again when scrolling up
+(function () {
+  const bar = document.querySelector('.topbar');
+  if (!bar) return;
+  let lastY = window.scrollY;
+  let ticking = false;
+  const update = () => {
+    const y = window.scrollY;
+    const delta = y - lastY;
+    if (y < 80) {
+      bar.classList.remove('is-hidden');           // always visible near the top
+    } else if (delta > 6) {
+      bar.classList.add('is-hidden');              // scrolling down
+    } else if (delta < -6) {
+      bar.classList.remove('is-hidden');           // scrolling up
+    }
+    if (Math.abs(delta) > 6) lastY = y;
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { requestAnimationFrame(update); ticking = true; }
+  }, { passive: true });
+  // keep the bar visible while someone is using it with the keyboard
+  bar.addEventListener('focusin', () => bar.classList.remove('is-hidden'));
+})();
+
 // Scroll reveal: fade sections in once as they enter the viewport
 (function () {
   if (!('IntersectionObserver' in window)) return;

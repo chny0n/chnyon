@@ -18,14 +18,12 @@
 
 <header class="topbar">
   <div class="wrap topbar-inner">
-    <a class="brand" href="#top"><span class="en">Chang-yong IM</span><span class="ko">임창용</span></a>
     <nav class="nav">
       <a href="#about"><span class="en">About</span><span class="ko">소개</span></a>
       <!-- <a href="#research"><span class="en">Research</span><span class="ko">연구</span></a> -->
       <a href="#projects"><span class="en">Projects</span><span class="ko">프로젝트</span></a>
       <a href="#experience"><span class="en">Experience</span><span class="ko">경력</span></a>
-      <a href="#awards"><span class="en">Awards</span><span class="ko">수상</span></a>
-    </nav>
+      <a href="#awards"><span class="en">Awards</span><span class="ko">수상</span></a>    </nav>
     <button class="lang-toggle" id="langToggle" aria-label="Switch language">
       <span class="en">한국어</span><span class="ko">English</span>
     </button>
@@ -66,13 +64,11 @@
       service for HUFS that around 40,000 students use each year.
       Since Sep 2025, I have also been an undergraduate research assistant at the <b>Machine Intelligence Lab</b>,
       where I work on <b>AI-driven medical image analysis</b>.
-      That research began as an entry in a university PoC competition, and I am now preparing it as a paper for submission to an SCIE-indexed journal.
     </p>
     <p class="ko">
       <b>한국외국어대학교 컴퓨터공학부</b>에 재학 중입니다. 2023년 2월부터 연간 약 4만 명의 학우가 이용하는 한국외대 모의수강신청 서비스
       <a href="https://tofuhanmo.com/" target="_blank" rel="noopener"><b>한모</b></a>를 직접 만들고 운영하고 있습니다.
       2025년 9월부터는 <b>Machine Intelligence Lab</b>의 학부연구생으로 <b>AI 기반 의료 영상 분석</b>을 연구하고 있습니다.
-      이 연구는 교내 PoC 대회 출품작에서 시작했으며, 현재 SCIE급 저널 투고를 목표로 논문을 준비하고 있습니다.
     </p>
     <p class="label"><span class="en">Research interests</span><span class="ko">관심 연구 분야</span></p>
     <ul class="tags">
@@ -127,19 +123,21 @@
     <div class="project-grid">
       <article class="project">
         <a href="https://tofuhanmo.com/" target="_blank" rel="noopener"><div class="thumb"><img src="images/hanmo.svg" alt="Hanmo"></div></a>
-        <h4><span class="en">Hanmo: HUFS Mock Course Registration</span><span class="ko">한모: 한국외대 모의수강신청</span></h4>
+        <h4><span class="en">Hanmo</span><span class="ko">한모</span></h4>
         <p class="muted small"><span class="en">Started as a solo project · Feb 2023 – Present</span><span class="ko">개인 개발로 시작 · 2023.02 ~ 현재</span></p>
         <p class="en">
           A practice environment that mirrors HUFS's first-come, first-served course registration, so new students
           are not disadvantaged by an unfamiliar system. I planned, designed, built and deployed it on my own
           (GitHub Pages, custom domain, SEO) and added step-by-step practice modes based on user feedback.
           It has since grown into the largest student-built site at HUFS. Working with students from both the Seoul and Global campuses and with operators of other campus services
-          helped it grow further and gave me real collaboration experience.
+          helped it grow further and gave me real collaboration experience. As lead developer throughout this collaboration,
+          I reviewed collaborators' work and made the final call on what went live.
         </p>
         <p class="ko">
           선착순 수강신청 시스템에 익숙하지 않아 불이익을 겪는 신입생을 위해, 실제 수강신청 사이트와 똑같은 연습 환경을 만들었습니다.
           기획·디자인·개발·배포(GitHub Pages, 커스텀 도메인, SEO)를 혼자 맡았고, 사용자 피드백을 반영해 단계별 집중 연습 모드를 추가했습니다.
           이후 학생이 만든 교내 최대 규모의 사이트로 성장했고, 서울·글로벌 양 캠퍼스 학생들은 물론 다른 교내 서비스 운영자들과 함께 서비스를 한 단계 더 키우며 협업 경험을 쌓았습니다.
+          개발 총괄자로서 협업 과정에서 협업자들의 작업을 검토하고 최종 반영 여부를 결정했습니다.
         </p>
         <p class="small"><b><span class="en">Impact:</span><span class="ko">성과:</span></b>
           <span class="en">~40,000 users per year; officially recommended by the general student council and department councils.</span>
@@ -150,19 +148,17 @@
       <article class="project">
         <div class="thumb"><img src="images/rda.svg" alt="Consumer Panel"></div>
         <h4><span class="en">Restoring 10 Years of Consumer Panel Data</span><span class="ko">소비자패널 데이터 10년 복원</span></h4>
-        <p class="muted small"><span class="en">Team of 4 · Lead developer · Oct 2026 – Nov 2026</span><span class="ko">4인 팀 · 개발 총괄 · 2026.10 ~ 2026.11</span></p>
+        <p class="muted small"><span class="en">Team of 3 · Oct 2026 – Nov 2026</span><span class="ko">3인 팀 · 2026.10 ~ 2026.11</span></p>
         <p class="en">
           The RDA consumer-panel data (~12M records) had no product codes for 2016–2020. We restored them with a pipeline
           that combines rule-based matching with string similarity (~98.7–99.5% accuracy), which produced a continuous
           10-year series. Analyzing trial and repeat purchases separately showed that, without the restoration, Shine Muscat
           penetration would be overestimated by about 15× and trend calls would flip; results for all four new products were distorted.
-          As lead developer, I reviewed teammates' work and made the final call on what went in.
         </p>
         <p class="ko">
           농촌진흥청 소비자패널 데이터 약 1,200만 건 중 상품 코드가 없던 2016 ~ 2020년 구간을, 규칙 기반 매칭과 문자열 유사도를 결합한
           파이프라인으로 복원(정확도 약 98.7 ~ 99.5%)해 10년 연속 데이터를 만들었습니다. 시도구매와 재구매를 나눠 분석한 결과, 복원 없이
           분석하면 샤인머스캣 침투율이 약 15배 과대 추정되고 추세 판정이 뒤바뀌는 등 신품목 4개 모두의 결과가 왜곡된다는 사실을 확인했습니다.
-          개발 총괄로서 팀원들의 작업을 검토하고 최종 반영 여부를 결정했습니다.
         </p>
         <p class="small"><b><span class="en">Result:</span><span class="ko">결과:</span></b>
           <span class="en">3rd overall (university and research-institute category), RDA Administrator's Encouragement Award.</span>
@@ -195,11 +191,9 @@
       <li>
         <span class="when"><span class="en">Sep 2025 – Present</span><span class="ko">2025.09 ~ 현재</span></span>
         <b><span class="en">Undergraduate Research Assistant</span><span class="ko">학부연구생</span></b>
-        <span><span class="en">Machine Intelligence Laboratory, HUFS</span><span class="ko">한국외국어대학교 Machine Intelligence Laboratory</span></span>
-        <p class="desc en">Spent about four months studying deep learning theory and representative models, then moved on to medical image analysis research.
-        The work won an Encouragement Award at a university PoC competition, led to follow-up experiments and is now being written up as a paper for an SCIE-indexed journal.</p>
-        <p class="desc ko">약 4개월간 딥러닝 이론과 대표 모델을 집중 학습한 뒤 의료 영상 분석 연구를 진행했습니다.
-        이 연구로 교내 PoC 대회에서 장려상을 받았고, 후속 연구를 거쳐 현재 SCIE급 저널 투고를 목표로 논문을 작성하고 있습니다.</p>
+        <span><span class="en">MILab, HUFS</span><span class="ko">한국외국어대학교 MILab</span></span>
+        <p class="desc en">Spent about four months studying deep learning theory and representative models, then moved on to medical image analysis research.</p>
+        <p class="desc ko">약 4개월간 딥러닝 이론과 대표 모델을 집중 학습한 뒤 의료 영상 분석 연구를 진행했습니다.</p>
       </li>
       <li>
         <span class="when"><span class="en">Jul 2023 – Apr 2025</span><span class="ko">2023.07 ~ 2025.04</span></span>
@@ -226,12 +220,12 @@
     <ul class="news en">
       <li><span class="when">Nov 2026</span> <span><b>Encouragement Award</b><span class="muted">3rd</span>: 2026 Agricultural Income Survey &amp; Agri-Food Consumption Data Idea Competition<span class="muted">Administrator of the RDA (Vice-Minister level)</span></span></li>
       <li><span class="when">Feb 2026</span> <span><b>Encouragement Award</b><span class="muted">3rd</span>: G-RISE Regional Industry Outstanding PoC Project Presentation<span class="muted">Director of HUFS G-RISE Project Group</span></span></li>
-      <li><span class="when">Nov 2025</span> <span><b>Encouragement Award</b><span class="muted">3rd</span>: 7th HUFS Code Festival<span class="muted">HUFS AI Education Center · GDG on Campus HUFS</span></span></li>
+      <li><span class="when">Nov 2025</span> <span><b>Encouragement Award</b><span class="muted">3rd</span>: 7th HUFS CODEFESTIVAL<span class="muted">HUFS AI Education Center · GDG on Campus HUFS</span></span></li>
     </ul>
     <ul class="news ko">
       <li><span class="when">2026.11</span> <span><b>장려상</b><span class="muted">3위</span>: 2026 농산물 소득조사·농식품 소비정보 데이터 활용 아이디어 경진대회<span class="muted">농촌진흥청장(차관급)</span></span></li>
       <li><span class="when">2026.02</span> <span><b>장려상</b><span class="muted">3위</span>: G-RISE 지역 산업군 PoC 우수과제 발표<span class="muted">한국외대 G-RISE 사업단장</span></span></li>
-      <li><span class="when">2025.11</span> <span><b>장려상</b><span class="muted">3위</span>: 제7회 HUFS Code Festival<span class="muted">한국외대 AI교육단 · GDG on Campus HUFS</span></span></li>
+      <li><span class="when">2025.11</span> <span><b>장려상</b><span class="muted">3위</span>: 제7회 HUFS CODEFESTIVAL<span class="muted">한국외대 AI교육단 · GDG on Campus HUFS</span></span></li>
     </ul>
 
     <h3><span class="en">Certifications</span><span class="ko">자격증</span></h3>
