@@ -10,7 +10,7 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #121214; --surface: #1b1b1f; --text: #ececf0; --muted: #9a9aa3;
+    --bg: #000d16; --surface: #1b1b1f; --text: #ececf0; --muted: #9a9aa3;
     --line: #2c2c33; --accent: #7da2ff; --accent-soft: #1e2740;
   }
 }
@@ -21,6 +21,21 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+/* Scroll reveal: sections fade up once as they enter the viewport.
+   Only applied when JS adds .reveal-on, so content stays visible without JS. */
+.reveal-on main > section {
+  opacity: 0; transform: translateY(40px);
+  transition: opacity .5s ease-out, transform .5s cubic-bezier(.2, .7, .2, 1);
+}
+.reveal-on main > section.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal-on main > section { opacity: 1; transform: none; transition: none; }
+}
+@media print {
+  .reveal-on main > section { opacity: 1; transform: none; }
+}
 body {
   margin: 0; background: var(--bg); color: var(--text);
   font: 16px/1.65 "Inter", "Noto Sans KR", system-ui, sans-serif;
@@ -89,7 +104,7 @@ section:last-of-type { border-bottom: 0; }
 h2 { font-size: 22px; margin: 0 0 16px; }
 h3 { font-size: 17px; margin: 28px 0 12px; }
 h4 { font-size: 16px; margin: 0 0 4px; line-height: 1.4; }
-.muted { color: var(--muted); }
+.muted { color: var(--muted); margin-left: 2px; font-size: 12px;}
 .small { font-size: 14px; }
 .label { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 8px; }
 
@@ -107,6 +122,7 @@ h4 { font-size: 16px; margin: 0 0 4px; line-height: 1.4; }
 
 .news { list-style: none; padding: 0; margin: 0; }
 .news li { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 6px 0; }
+.news li > span:last-child > .muted:last-child { display: block; margin-left: 0; margin-top: 2px; }
 .news .when { padding-top: 2px; }
 
 /* publications */

@@ -17,13 +17,12 @@ document.getElementById('year').textContent = new Date().getFullYear();
   });
 })();
 
-// Language toggle (EN <-> KO, remembers choice)
+// Language toggle (EN <-> KO, per visit; page always opens in English)
 document.getElementById('langToggle').addEventListener('click', () => {
   const root = document.documentElement;
   const next = root.dataset.lang === 'ko' ? 'en' : 'ko';
   root.dataset.lang = next;
   root.lang = next;
-  try { localStorage.setItem('lang', next); } catch (e) {}
 });
 
 // Email button: copy address to clipboard AND let the mailto link open
@@ -57,3 +56,24 @@ document.querySelectorAll('.email-copy').forEach(a => {
   }, { rootMargin: '-40% 0px -55% 0px' });
   document.querySelectorAll('main section[id]').forEach(s => obs.observe(s));
 })();
+
+// Scroll reveal: fade sections in once as they enter the viewport
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('reveal-on');
+  const obs = new IntersectionObserver((entries, o) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-visible');
+        o.unobserve(e.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -15% 0px', threshold: 0.05 });
+  document.querySelectorAll('main > section').forEach(s => obs.observe(s));
+})();
+
+// Block the right-click menu on images
+document.addEventListener('contextmenu', (e) => {
+  if (e.target.closest('img')) e.preventDefault();
+});
