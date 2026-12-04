@@ -26,6 +26,25 @@ document.getElementById('langToggle').addEventListener('click', () => {
   try { localStorage.setItem('lang', next); } catch (e) {}
 });
 
+// Email button: copy address to clipboard (mailto often does nothing without a mail app)
+document.querySelectorAll('.email-copy').forEach(a => {
+  a.addEventListener('click', async e => {
+    e.preventDefault();
+    const email = a.dataset.email;
+    try {
+      await navigator.clipboard.writeText(email);
+    } catch (err) {
+      const t = document.createElement('textarea');
+      t.value = email; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); } catch (e2) {}
+      t.remove();
+    }
+    a.classList.add('show');
+    clearTimeout(a._t);
+    a._t = setTimeout(() => a.classList.remove('show'), 1500);
+  });
+});
+
 // Highlight current section in nav
 (function () {
   const links = document.querySelectorAll('.nav a');

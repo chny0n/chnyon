@@ -75,6 +75,13 @@ html[data-lang="ko"] body { word-break: keep-all; }
   padding: 4px 12px; border-radius: 999px; font-size: 14px;
 }
 .links a:hover { border-color: var(--accent); text-decoration: none; }
+.email-copy { position: relative; }
+.copied {
+  position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%);
+  background: var(--text); color: var(--bg); font-size: 12px; padding: 2px 8px; border-radius: 6px;
+  white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.email-copy.show .copied { opacity: 1; }
 
 /* sections */
 section { padding: 36px 0 8px; border-bottom: 1px solid var(--line); }
