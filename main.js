@@ -26,10 +26,10 @@ document.getElementById('langToggle').addEventListener('click', () => {
   try { localStorage.setItem('lang', next); } catch (e) {}
 });
 
-// Email button: copy address to clipboard (mailto often does nothing without a mail app)
+// Email button: copy address to clipboard AND let the mailto link open
+// (mailto alone often does nothing when no mail app is set up)
 document.querySelectorAll('.email-copy').forEach(a => {
-  a.addEventListener('click', async e => {
-    e.preventDefault();
+  a.addEventListener('click', async () => {
     const email = a.dataset.email;
     try {
       await navigator.clipboard.writeText(email);
