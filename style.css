@@ -135,6 +135,21 @@ h4 { font-size: 16px; margin: 0 0 4px; line-height: 1.4; }
 
 .news { list-style: none; padding: 0; margin: 0; }
 .news li { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 6px 0; }
+.skills-label { margin-top: 20px; }
+.skills { display: grid; grid-template-columns: 110px 1fr; gap: 6px 12px; margin: 0; font-size: 15px; }
+.skills dt { color: var(--muted); font-size: 14px; }
+.skills dd { margin: 0; }
+.case { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 10px 0 0; font-size: 15px; }
+.case dt { font-weight: 600; font-size: 14px; color: var(--muted); }
+.case dd { margin: 0; }
+.case + .case + a { display: inline-block; margin-top: 12px; }
+@media (max-width: 640px) {
+  .case { grid-template-columns: 1fr; gap: 2px; }
+  .case dd { margin-bottom: 8px; }
+}
+.award-meta { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; }
+.tags.stack { gap: 6px; margin: 4px 0 10px; }
+.tags.stack li { font-size: 12px; padding: 2px 10px; }
 .news li > span:last-child > .muted:last-child { display: block; margin-left: 0; margin-top: 2px; }
 .news .when { padding-top: 2px; }
 
